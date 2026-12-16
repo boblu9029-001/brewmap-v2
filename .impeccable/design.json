@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T10:20:00.000Z",
+  "title": "Design System: BrewMap v2（零號實驗室 Lab #0）",
+  "extensions": {
+    "colorMeta": {
+      "espresso-obsidian": {
+        "role": "primary",
+        "displayName": "深焙濃縮黑（Espresso Obsidian）",
+        "canonical": "#120B08",
+        "tonalRamp": ["#0A0604", "#120B08", "#22150F", "#3A251B", "#5C4032", "#876A5B", "#B8A696", "#F7F3EE"]
+      },
+      "espresso-roast": {
+        "role": "primary",
+        "displayName": "深焙儀表黑（Espresso Roast）",
+        "canonical": "#160E0A",
+        "tonalRamp": ["#0B0705", "#160E0A", "#291B14", "#442E22", "#684B3B", "#917565", "#C2B0A2", "#F7F3EE"]
+      },
+      "espresso-ink": {
+        "role": "primary",
+        "displayName": "濃縮墨色（Espresso Ink）",
+        "canonical": "#1A110C",
+        "tonalRamp": ["#0E0906", "#1A110C", "#2F2017", "#4D3629", "#715546", "#9A8070", "#C8B7A9", "#F7F3EE"]
+      },
+      "roast-muted": {
+        "role": "neutral",
+        "displayName": "中焙深灰（Roast Muted）",
+        "canonical": "#5C4C40",
+        "tonalRamp": ["#1E1814", "#362C25", "#5C4C40", "#786557", "#998778", "#BAA99B", "#D9CEC3", "#F5F1EC"]
+      },
+      "crema-amber": {
+        "role": "primary",
+        "displayName": "萃取琥珀金（Crema Amber）",
+        "canonical": "#C4661F",
+        "tonalRamp": ["#3D1B05", "#69320C", "#964A15", "#C4661F", "#DC843E", "#EBA871", "#F5CCA9", "#FDF2E8"]
+      },
+      "crema-amber-hover": {
+        "role": "primary",
+        "displayName": "琥珀深壓（Crema Amber Hover）",
+        "canonical": "#A85416",
+        "tonalRamp": ["#361704", "#5D2B0A", "#843E0F", "#A85416", "#C97535", "#DF9D69", "#F0C5A2", "#FCF0E6"]
+      },
+      "crema-glow": {
+        "role": "primary",
+        "displayName": "焦糖光暈金（Crema Glow）",
+        "canonical": "#E89A52",
+        "tonalRamp": ["#45260A", "#754316", "#A66325", "#CF8037", "#E89A52", "#F0B67F", "#F7D3B1", "#FEF4EA"]
+      },
+      "golden-jade": {
+        "role": "secondary",
+        "displayName": "金杯翡翠綠（Golden Cup Jade）",
+        "canonical": "#157359",
+        "tonalRamp": ["#062B21", "#0D4D3B", "#157359", "#249173", "#42AE90", "#76C9B1", "#B2E2D4", "#EAF7F3"]
+      },
+      "golden-jade-glow": {
+        "role": "secondary",
+        "displayName": "OLED 金杯綠（Golden Jade Glow）",
+        "canonical": "#34D399",
+        "tonalRamp": ["#052E1E", "#0C573B", "#148058", "#1FAD78", "#34D399", "#6EE7B7", "#A7F3D0", "#ECFDF5"]
+      },
+      "oat-canvas": {
+        "role": "neutral",
+        "displayName": "燕麥奶白（Oat-Milk Canvas）",
+        "canonical": "#F7F3EE",
+        "tonalRamp": ["#26211B", "#473F35", "#6B6054", "#918577", "#B5AAA0", "#D6CEC6", "#EBE5DE", "#F7F3EE"]
+      },
+      "ceramic-white": {
+        "role": "neutral",
+        "displayName": "陶瓷純白（Ceramic White）",
+        "canonical": "#FFFFFF",
+        "tonalRamp": ["#212121", "#424242", "#666666", "#8A8A8A", "#ADADAD", "#D1D1D1", "#EBEBEB", "#FFFFFF"]
+      },
+      "roast-border": {
+        "role": "neutral",
+        "displayName": "烘焙細框線（Roast Border）",
+        "canonical": "#E2D7CC",
+        "tonalRamp": ["#29221C", "#483C32", "#6B5B4E", "#8F7E70", "#B2A294", "#CFC2B6", "#E2D7CC", "#F5F0EB"]
+      },
+      "amber-under": {
+        "role": "tertiary",
+        "displayName": "淺萃琥珀（Under-Extraction Amber）",
+        "canonical": "#B45309",
+        "tonalRamp": ["#451A03", "#78350F", "#B45309", "#D97706", "#F59E0B", "#FBBF24", "#FDE68A", "#FFFBEB"]
+      },
+      "rose-over": {
+        "role": "tertiary",
+        "displayName": "過萃緋紅（Over-Extraction Rose）",
+        "canonical": "#BE123C",
+        "tonalRamp": ["#4C0519", "#881337", "#BE123C", "#E11D48", "#F43F5E", "#FB7185", "#FECDD3", "#FFF1F2"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Flagship Display", "purpose": "Full-bleed dark-studio pour-over hero headline." },
+      "headline": { "displayName": "Section Headline", "purpose": "Page titles and primary coffee tool headers." },
+      "title": { "displayName": "Card Title", "purpose": "Photographic feature cards and recipe titles." },
+      "body": { "displayName": "Body Copy", "purpose": "Brewing instructions, diagnostics, and course prose." },
+      "label": { "displayName": "Telemetry Label", "purpose": "Monospace specs and parameter headings." },
+      "metric": { "displayName": "OLED Metric", "purpose": "Live extraction yields, ratios, temperatures, and timers." }
+    },
+    "shadows": [
+      { "name": "cta-glow", "value": "0 10px 25px -5px rgba(196, 102, 31, 0.35)", "purpose": "Hero primary Crema Amber CTA button over dark photography." },
+      { "name": "modal-overlay", "value": "0 25px 50px -12px rgba(18, 11, 8, 0.45)", "purpose": "Auth and Recipe detail modals." }
+    ],
+    "motion": [
+      { "name": "photo-scale", "value": "transform 500ms cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Subtle 1.05x zoom on hovered photographic coffee cards." },
+      { "name": "pulse-led", "value": "ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite", "purpose": "Live Macau Brew Pulse status LED." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Crema Amber CTA",
+      "kind": "button",
+      "refersTo": "button-accent",
+      "description": "Primary Crema Amber trigger designed to glow cleanly on both dark espresso and oat-milk surfaces.",
+      "html": "<button class=\"ds-btn-crema\" type=\"button\">即測今日萃取率</button>",
+      "css": ".ds-btn-crema { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 22px; border: none; border-radius: 8px; background: #C4661F; color: #FFFFFF; font-family: 'Inter', 'PingFang HK', sans-serif; font-size: 15px; font-weight: 700; cursor: pointer; transition: background-color 150ms ease; } .ds-btn-crema:hover { background: #A85416; } .ds-btn-crema:focus-visible { outline: 2px solid #E89A52; outline-offset: 2px; }"
+    },
+    {
+      "name": "Espresso Obsidian OLED Monitor",
+      "kind": "custom",
+      "refersTo": "oled-panel",
+      "description": "Dark-roast OLED telemetry screen showing live extraction yield, ratio, and 18–22% Golden Cup calibration.",
+      "html": "<div class=\"ds-oled\"><div class=\"ds-oled-top\"><span>GOLDEN CUP CALIBRATION</span><span class=\"ds-ideal\">IDEAL</span></div><div class=\"ds-oled-nums\"><div><span class=\"ds-k\">EXTRACTION YIELD</span><strong class=\"ds-v\">19.32<em>%</em></strong></div><div><span class=\"ds-k\">BREW RATIO</span><strong class=\"ds-v\">1:16.0</strong></div></div><div class=\"ds-bar\"><div class=\"ds-zone\"></div><div class=\"ds-dot\" style=\"left:44.3%\"></div></div></div>",
+      "css": ".ds-oled { padding: 20px; border-radius: 12px; background: #160E0A; border: 1px solid #2C1E16; color: #FFFFFF; font-family: 'SF Mono', ui-monospace, Menlo, monospace; } .ds-oled-top { display: flex; justify-content: space-between; font-size: 11px; color: #B8A696; } .ds-ideal { color: #34D399; font-weight: 700; } .ds-oled-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; } .ds-k { display: block; font-size: 10px; color: #B8A696; } .ds-v { display: block; font-size: 30px; font-weight: 700; margin-top: 4px; } .ds-v em { font-style: normal; font-size: 16px; color: #E89A52; } .ds-bar { position: relative; height: 12px; border-radius: 9999px; background: rgba(255,255,255,0.12); overflow: hidden; } .ds-zone { position: absolute; top: 0; bottom: 0; left: 33.33%; width: 33.34%; background: #157359; } .ds-dot { position: absolute; top: 50%; width: 12px; height: 12px; border-radius: 9999px; background: #E89A52; border: 2px solid #FFFFFF; transform: translate(-50%, -50%); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Dark-Roast Pour-Over Flagship（黑棚手沖萃取旗艦）",
+    "overview": "BrewMap v2 leads with unmistakable specialty coffee photography and a coffee-authentic dark-to-light tonal rhythm. The first viewport fills edge-to-edge with deep roasted espresso obsidian (`#120B08` / `#0A0604`) and studio macro pour-over imagery—a matte-black gooseneck kettle pouring hot water into a ribbed glass V60 with glowing ruby-amber liquid and rising steam—establishing immediate, high-impact coffee identity in under half a second.\n\nBelow the dramatic dark flagship hero and photographic entry cards, working benches transition cleanly into warm Oat-Milk Stone (`#F7F3EE`) and Ceramic White (`#FFFFFF`) panels paired with Espresso Obsidian (`#160E0A`) live telemetry screens, matching the real physical rhythm of a specialty brew bar: dark roasted beans and anodized gear, glowing amber coffee extraction, and clean ceramic tasting cups.",
+    "keyCharacteristics": [
+      "Full-bleed studio specialty coffee photography (`hero-pourover.jpg`, `coffee-beans-macro.jpg`, `champion-brew-bar.jpg`) anchoring the hero, beginner origin engine, and champion brew bar.",
+      "Coffee-authentic palette uniting Deep Espresso Obsidian (`#120B08`), luminous Extraction Crema Amber (`#C4661F` / `#E89A52`), and crisp Oat-Milk & Ceramic working surfaces (`#F7F3EE` / `#FFFFFF`).",
+      "Matte espresso OLED telemetry panels across `/calculator`, `/beginner`, `RecipeDetailModal`, and `/lab/scale` displaying monospace tabular measurements (`tabular-nums`).",
+      "Mobile-first ergonomics (`44px` minimum tap targets, `16px` non-zooming inputs, top OLED readout bars on mobile) calibrated for Instagram Reels visitors."
+    ],
+    "rules": [
+      {
+        "name": "The Coffee-First Visual Rule",
+        "body": "Every primary arrival surface (`/`, `/beginner`, `/champion`) anchors itself in authentic studio coffee imagery and roasted espresso tones so visitors instantly recognize specialty pour-over coffee before reading a word.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dark-to-Ceramic Rhythm Rule",
+        "body": "Pair Deep Espresso Obsidian (`#120B08` / `#160E0A`) for brand arrival, navigation, and live telemetry displays with Ceramic White (`#FFFFFF`) and Oat-Milk (`#F7F3EE`) for extended forms and six-chapter reading.",
+        "section": "colors"
+      },
+      {
+        "name": "The Golden Cup Signal Rule",
+        "body": "Reserve Golden Cup Jade (`#157359` / `#34D399`) strictly for verified 18–22% extraction, live Brew Pulse LEDs, unlocked states, and cloud sync.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do lead primary arrival views with authentic studio coffee photography and Deep Espresso Obsidian (`#120B08`) paired with glowing Crema Amber (`#E89A52` / `#C4661F`).",
+      "Do preserve `44px` minimum touch targets, `16px` non-zooming inputs, and `tabular-nums` monospace telemetry across all mobile tools.",
+      "Do keep all 5 `/champion` anchor IDs (`#brewmap-*`) and all 14 locked Starter Kit files completely untouched."
+    ],
+    "donts": [
+      "Don't strip away coffee imagery or drift into generic cold monochrome SaaS dashboards that feel disconnected from specialty coffee.",
+      "Don't place low-contrast text over photography without a directional `#0A0604` / `#120B08` espresso vignette guaranteeing ≥ 7:1 contrast.",
+      "Don't use Golden Cup Jade (`#157359` / `#34D399`) decoratively outside ideal extraction, live pulse, unlocked badges, and cloud sync."
+    ]
+  }
+}

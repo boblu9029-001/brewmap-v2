@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-espresso-obsidian: #120B08;
+  --color-espresso-roast: #1C120D;
+  --color-espresso-ink: #1A110C;
+  --color-roast-muted: #5C4C40;
+  --color-oat-canvas: #F7F3EE;
+  --color-ceramic: #FFFFFF;
+  --color-roast-border: #E2D7CC;
+  --color-crema-amber: #C4661F;
+  --color-crema-amber-hover: #A85416;
+  --color-crema-glow: #E89A52;
+  --color-golden-jade: #157359;
+  --color-golden-jade-glow: #34D399;
+  --color-amber-under: #B45309;
+  --color-rose-over: #BE123C;
+}
+
+:root {
+  --background: #F7F3EE;
+  --foreground: #1A110C;
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+html {
+  background-color: #120B08;
+  color: #1A110C;
+  scrollbar-color: #8C7868 #F7F3EE;
+}
+
+body {
+  background-color: #F7F3EE;
+  color: #1A110C;
+  font-family:
+    "Inter", "Helvetica Neue", "PingFang HK", "PingFang TC", "Noto Sans TC",
+    -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  caret-color: #C4661F;
+}
+
+::selection {
+  background-color: #120B08;
+  color: #E89A52;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a,
+button,
+input,
+textarea,
+select {
+  text-underline-offset: 3px;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #E89A52;
+  outline-offset: 2px;
+}
+
+.font-editorial {
+  font-family:
+    "Inter", "Helvetica Neue", "PingFang HK", "PingFang TC", "Noto Sans TC",
+    -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.font-telemetry {
+  font-family:
+    "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
