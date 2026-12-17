@@ -136,7 +136,7 @@ export function BarRenameCard({
 
       ctx.fillStyle = "#FFFFFF"
       ctx.font = "700 28px 'SF Mono', Menlo, monospace"
-      ctx.fillText("BREWMAP 2.0 · LAB #0 COFFEE BAR", 190, 224)
+      ctx.fillText("BREWMAP · LAB #0 COFFEE BAR", 190, 224)
 
       ctx.strokeStyle = "rgba(255,255,255,0.18)"
       ctx.lineWidth = 2
@@ -223,7 +223,12 @@ export function BarRenameCard({
 
       ctx.fillStyle = "#5C4C40"
       ctx.font = "700 30px 'SF Mono', Menlo, monospace"
-      ctx.fillText("#BrewMap  #Lab0  #零號實驗室", 140, 1650)
+      ctx.fillText("#BrewMap  #Lab0  #零號實驗室", 140, 1635)
+
+      // Subtle Brand Handle & Domain Watermark for IG Story Tagging
+      ctx.fillStyle = "rgba(92, 76, 64, 0.78)"
+      ctx.font = "600 26px 'SF Mono', Menlo, monospace"
+      ctx.fillText("@brewmaplab.mo · brewmaplab.com", 140, 1705)
 
       const dataUrl = canvas.toDataURL("image/png")
       setStoryPreviewUrl(dataUrl)
@@ -328,9 +333,10 @@ export function BarRenameCard({
               把每一杯手沖，變成可重現的風味實驗 · Lab #0
             </p>
           </div>
-          <p className="font-telemetry text-xs text-[#B8A696]">
-            1080×1920 PNG · IG WEBVIEW 支援長按儲存
-          </p>
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/12 pt-3 font-telemetry text-xs text-[#B8A696]">
+            <span>@brewmaplab.mo · brewmaplab.com</span>
+            <span className="text-[#B8A696]/80">1080×1920 PNG</span>
+          </div>
         </div>
       </div>
 

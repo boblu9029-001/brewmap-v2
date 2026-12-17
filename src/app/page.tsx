@@ -25,6 +25,7 @@ const SECONDARY_TOOLS = [
       "記錄個人豆單與沖煮參數，透過多配方對比圖表追蹤不同水溫、粉水比與評分變化。",
     tier: "雲端同步 · Free 存 5 條",
     icon: NotebookPen,
+    featured: false,
   },
   {
     href: "/course",
@@ -34,6 +35,7 @@ const SECONDARY_TOOLS = [
       "六章居家手沖系統手冊：感官三軸、處理法、烘焙杯型、水質器具到單變數實作與課頁參數筆記。",
     tier: "Pro 免費 · 單買 HK$19.9",
     icon: BookOpen,
+    featured: true,
   },
   {
     href: "/lab",
@@ -43,6 +45,7 @@ const SECONDARY_TOOLS = [
       "自願公開制本週沖煮排行榜，以及藍牙電子秤流速儀（支援模擬沖煮與手機手動計時節奏）。",
     tier: "Lab Beta",
     icon: FlaskConical,
+    featured: false,
   },
 ]
 
@@ -88,7 +91,7 @@ export default function HomePage() {
             </h1>
 
             <p className="max-w-lg text-[15px] leading-relaxed text-[#E2D7CC] sm:text-base">
-              由 Instagram 咖啡萃取科學影片延伸而成嘅精品手沖工具組。打開即可實測金杯萃取率、跑產地處理法參數、做 30 秒口味人格測驗——全部免登入即玩。
+              由 Instagram 咖啡萃取科學影片延伸而成的精品手沖工具組。打開即可實測金杯萃取率、查詢產地處理法參數、完成 30 秒口味人格測驗——全部免登入即用。
             </p>
 
             <div className="flex flex-col gap-3 pt-1 sm:flex-row">
@@ -144,7 +147,7 @@ export default function HomePage() {
         <section className="space-y-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="font-editorial text-2xl font-extrabold text-[#1A110C] sm:text-3xl">
-              跟住 IG 影片即玩 · 核心手沖工具
+              跟著 IG 影片實測 · 核心手沖工具
             </h2>
             <p className="text-sm text-[#5C4C40]">
               免登入即開即用，精準對應每集咖啡萃取實驗主題
@@ -344,25 +347,46 @@ export default function HomePage() {
           <div className="divide-y divide-[#E2D7CC] overflow-hidden rounded-2xl border border-[#E2D7CC] bg-white">
             {SECONDARY_TOOLS.map((tool) => {
               const Icon = tool.icon
+              const isFeatured = tool.featured
               return (
                 <Link
                   key={tool.href}
                   href={tool.href}
-                  className="group flex flex-col gap-3 px-5 py-5 transition-colors hover:bg-[#F7F3EE] sm:flex-row sm:items-center sm:justify-between sm:px-6"
+                  className={`group flex flex-col gap-3 px-5 py-5 transition-colors sm:flex-row sm:items-center sm:justify-between sm:px-6 ${
+                    isFeatured
+                      ? "bg-[#FDF8F3] hover:bg-[#FAF1E8]"
+                      : "hover:bg-[#F7F3EE]"
+                  }`}
                 >
                   <div className="flex items-start gap-4">
-                    <span className="mt-0.5 flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#160E0A] text-[#E89A52] transition-colors group-hover:bg-[#C4661F] group-hover:text-white">
+                    <span
+                      className={`mt-0.5 flex size-11 shrink-0 items-center justify-center rounded-xl transition-colors ${
+                        isFeatured
+                          ? "bg-[#C4661F] text-white shadow-xs group-hover:bg-[#A85416]"
+                          : "border border-[#E2D7CC] bg-[#F7F3EE] text-[#1A110C] group-hover:border-[#1A110C] group-hover:bg-[#160E0A] group-hover:text-white"
+                      }`}
+                    >
                       <Icon className="size-5" aria-hidden="true" />
                     </span>
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-telemetry text-xs font-bold text-[#B85D19]">
+                        <span
+                          className={`font-telemetry text-xs font-bold ${
+                            isFeatured ? "text-[#C4661F]" : "text-[#5C4C40]"
+                          }`}
+                        >
                           {tool.code}
                         </span>
                         <h3 className="text-base font-extrabold text-[#1A110C]">
                           {tool.title}
                         </h3>
-                        <span className="rounded-md border border-[#E2D7CC] bg-[#F7F3EE] px-2 py-0.5 font-telemetry text-[11px] font-bold text-[#5C4C40]">
+                        <span
+                          className={`rounded-md border px-2 py-0.5 font-telemetry text-[11px] font-bold ${
+                            isFeatured
+                              ? "border-[#C4661F]/35 bg-[#C4661F]/12 text-[#A85416]"
+                              : "border-[#E2D7CC] bg-[#F7F3EE] text-[#5C4C40]"
+                          }`}
+                        >
                           {tool.tier}
                         </span>
                       </div>
@@ -372,13 +396,23 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  <span className="inline-flex shrink-0 items-center gap-1 self-end text-sm font-bold text-[#1A110C] group-hover:text-[#C4661F] sm:self-center">
-                    <span>進入</span>
-                    <ArrowRight
-                      className="size-4 transition-transform group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </span>
+                  {isFeatured ? (
+                    <span className="inline-flex min-h-10 shrink-0 items-center gap-1.5 self-end rounded-lg bg-[#C4661F] px-4 text-sm font-bold text-white transition-colors group-hover:bg-[#A85416] sm:self-center">
+                      <span>開始學習</span>
+                      <ArrowRight
+                        className="size-4 transition-transform group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  ) : (
+                    <span className="inline-flex shrink-0 items-center gap-1 self-end text-sm font-bold text-[#5C4C40] transition-colors group-hover:text-[#1A110C] sm:self-center">
+                      <span>進入</span>
+                      <ArrowRight
+                        className="size-4 transition-transform group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  )}
                 </Link>
               )
             })}

@@ -66,7 +66,7 @@ export function PulseBanner({ dark = false }: { dark?: boolean }) {
             <span className="hidden text-white/20 sm:inline">|</span>
             {showToday ? (
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#34D399]/35 bg-[#34D399]/12 px-3 py-1 font-bold text-[#34D399]">
-                <span>今日已有 {pulse.todayCount} 人次開沖</span>
+                <span>今日已有 {pulse.todayCount} 人次沖煮</span>
               </span>
             ) : (
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E89A52]/35 bg-[#E89A52]/12 px-3 py-1 font-bold text-[#E89A52]">
@@ -110,7 +110,7 @@ export function PulseBanner({ dark = false }: { dark?: boolean }) {
       <div>
         {showToday ? (
           <div className="inline-flex items-center gap-2 rounded-full bg-[#157359]/12 px-3 py-1 font-telemetry text-xs font-bold text-[#157359]">
-            <span>今日開沖 {pulse.todayCount} 人次</span>
+            <span>今日沖煮 {pulse.todayCount} 人次</span>
           </div>
         ) : (
           <div className="inline-flex items-center gap-2 rounded-full border border-[#E2D7CC] bg-[#F7F3EE] px-3 py-1 font-telemetry text-xs font-bold text-[#1A110C]">

@@ -203,7 +203,7 @@ export default function LeaderboardPage() {
                     <p className="text-base font-bold text-[#160E0A]">
                       {entry.brewOpenCount}
                     </p>
-                    <p className="text-[11px] text-[#5C4C40]">累計開沖</p>
+                    <p className="text-[11px] text-[#5C4C40]">累計沖煮</p>
                   </div>
                 </div>
               </div>

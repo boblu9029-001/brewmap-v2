@@ -13,7 +13,7 @@ export default function LabPage() {
           零號實驗室 · 進階區
         </h1>
         <p className="max-w-2xl text-[15px] text-[#5C4C40]">
-          BrewMap v2 進階實驗模組：自願公開制本週沖煮排行榜，以及直連藍牙電子秤的即時重量與流速儀。
+          BrewMap 進階實驗模組：自願公開制本週沖煮排行榜，以及直連藍牙電子秤的即時重量與流速儀。
         </p>
       </div>
 

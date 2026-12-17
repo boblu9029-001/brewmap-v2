@@ -123,7 +123,7 @@ export default function PricingPage() {
                 : "text-[#5C4C40] hover:text-[#160E0A]"
             }`}
           >
-            年費方案（慳 28%）
+            年費方案（現省 28%）
           </button>
         </div>
       </div>

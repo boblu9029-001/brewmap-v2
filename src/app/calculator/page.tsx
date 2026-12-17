@@ -169,7 +169,7 @@ export default function CalculatorPage() {
     }
     if (mode === "full" && (computed.bev <= 0 || computed.tdsVal <= 0)) {
       setSaveError(
-        "完整萃取模式需輸入大於 0 的咖啡液重與 TDS；如未有濃度計，可切換「只算粉水比」。",
+        "完整萃取模式需輸入大於 0 的咖啡液重與 TDS；如沒有濃度計，可切換「只算粉水比」。",
       )
       return
     }
@@ -510,7 +510,7 @@ export default function CalculatorPage() {
                 {saving
                   ? "儲存中…"
                   : user
-                    ? "儲存今次萃取紀錄"
+                    ? "儲存本次萃取紀錄"
                     : "登入並儲存紀錄"}
               </span>
             </Button>
@@ -745,7 +745,7 @@ export default function CalculatorPage() {
             <p className="text-sm text-[#5C4C40]">載入紀錄中…</p>
           ) : history.length === 0 ? (
             <p className="rounded-md border border-dashed border-[#D4C6B8] bg-white p-6 text-center text-sm text-[#5C4C40]">
-              尚未有儲存紀錄——算完這杯後，按下「儲存今次萃取紀錄」即可建立檔案。
+              尚未有儲存紀錄——算完這杯後，按下「儲存本次萃取紀錄」即可建立檔案。
             </p>
           ) : (
             <div className="divide-y divide-[#E2D7CC] overflow-hidden rounded-md border border-[#E2D7CC] bg-white">

@@ -430,7 +430,7 @@ export default function ChampionPage() {
               <span>手沖脈搏（澳門時區）</span>
             </h2>
             <p className="mt-0.5 text-sm text-[#B8A696]">
-              社群累計開沖數據與你本週的穩定練習節奏
+              社群累計沖煮數據與你本週的穩定練習節奏
             </p>
           </div>
           <span className="hidden font-telemetry text-xs text-[#B8A696] sm:inline">
@@ -455,7 +455,7 @@ export default function ChampionPage() {
             </p>
             <p className="mt-1 text-xs text-[#5C4C40]">
               {pulse && pulse.todayCount >= 20
-                ? `今日（${pulse.dayKey}）社群開沖`
+                ? `今日（${pulse.dayKey}）社群沖煮`
                 : "累計實驗沖煮總次數"}
             </p>
           </div>

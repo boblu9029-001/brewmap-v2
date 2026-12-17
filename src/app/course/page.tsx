@@ -412,7 +412,7 @@ export default function CoursePage() {
 
                     <div>
                       <h3 className="text-sm font-bold text-[#5C4C40]">
-                        點解？
+                        為什麼？
                       </h3>
                       <p className="mt-1.5 text-[15px] leading-7 text-[#5C4C40]">
                         {chapter.why}

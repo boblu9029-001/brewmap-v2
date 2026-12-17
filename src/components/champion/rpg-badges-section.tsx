@@ -39,7 +39,7 @@ const BADGE_ACTION_HREF: Partial<
 > = {
   first_brew: { href: "#brewmap-champion-recipes", label: "開啟冠軍方案" },
   persona: { href: "#brewmap-persona", label: "去做測驗" },
-  bar: { href: "#brewmap-bar-rename", label: "幫吧台改名" },
+  bar: { href: "#brewmap-bar-rename", label: "為吧台命名" },
 }
 
 export function RpgBadgesSection() {
@@ -90,7 +90,7 @@ export function RpgBadgesSection() {
           <div className="flex flex-wrap items-center gap-2">
             {currentRankDef ? (
               <span className="rounded bg-[#160E0A] px-3 py-1 text-xs font-bold text-white">
-                而家：{currentRankDef.name}
+                目前：{currentRankDef.name}
               </span>
             ) : null}
             {user ? (

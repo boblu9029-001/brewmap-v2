@@ -11,7 +11,7 @@ export function Footer() {
               <Coffee className="size-3.5" aria-hidden="true" />
             </span>
             <span className="font-editorial text-sm font-extrabold tracking-tight text-white">
-              BrewMap v2 · 零號咖啡萃取實驗室 Lab #0
+              BrewMap · 零號咖啡萃取實驗室 Lab #0
             </span>
           </div>
           <p className="text-sm text-[#B8A696]">

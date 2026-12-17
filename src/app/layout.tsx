@@ -7,10 +7,37 @@ import { AuthProvider } from "@/components/providers/auth-provider"
 
 import "./globals.css"
 
+const SITE_TITLE =
+  "BrewMap — 零號實驗室 Lab #0 | 把每一杯手沖，變成可重現的風味實驗"
+const SITE_DESCRIPTION =
+  "零號實驗室 Lab #0 × BrewMap：精品手沖咖啡萃取率計算機、小白沖煮指南、14 套世界冠軍配方庫、30 秒口味人格測驗、六章個人手沖課與藍牙電子秤流速儀。"
+
 export const metadata: Metadata = {
-  title: "BrewMap v2 — 零號實驗室 Lab #0｜把每一杯手沖，變成可重現的風味實驗",
-  description:
-    "零號實驗室 Lab #0 × BrewMap：精品手沖咖啡萃取率計算機、小白沖煮指南、14 套世界冠軍配方庫、30 秒口味人格測驗、六章個人手沖課與藍牙電子秤流速儀。",
+  metadataBase: new URL("https://brewmaplab.com"),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: "https://brewmaplab.com",
+    siteName: "BrewMap — 零號實驗室 Lab #0",
+    locale: "zh_Hant",
+    type: "website",
+    images: [
+      {
+        url: "/images/hero-pourover.jpg",
+        width: 1200,
+        height: 675,
+        alt: "BrewMap — 零號實驗室 Lab #0 精品手沖萃取實驗",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ["/images/hero-pourover.jpg"],
+  },
 }
 
 export const viewport: Viewport = {
