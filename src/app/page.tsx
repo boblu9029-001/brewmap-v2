@@ -12,6 +12,7 @@ import {
   Trophy,
 } from "lucide-react"
 
+import { CoffeeMythLab } from "@/components/home/coffee-myth-lab"
 import { ProgressSummaryCard } from "@/components/home/progress-summary-card"
 import { PulseBanner } from "@/components/home/pulse-banner"
 import { CHAMPION_RECIPES } from "@/data/champions"
@@ -333,7 +334,10 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 3. Secondary Tools: Clean Ceramic White Ruled Ledger */}
+        {/* 3. Coffee Myth Lab — 9:16 Vertical Scientific Reels Showcase */}
+        <CoffeeMythLab />
+
+        {/* 4. Secondary Tools: Clean Ceramic White Ruled Ledger */}
         <section className="space-y-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="font-editorial text-2xl font-extrabold text-[#1A110C]">

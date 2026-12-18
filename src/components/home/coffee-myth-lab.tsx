@@ -1,0 +1,394 @@
+"use client"
+
+import Image from "next/image"
+import Link from "next/link"
+import { useEffect, useState } from "react"
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BookMarked,
+  CheckCircle2,
+  FlaskConical,
+  HelpCircle,
+  Play,
+  X,
+} from "lucide-react"
+
+import {
+  COFFEE_REELS,
+  IG_HANDLE,
+  IG_PROFILE_URL,
+  type CoffeeReelEpisode,
+} from "@/data/reels"
+
+export function CoffeeMythLab() {
+  const [selected, setSelected] = useState<CoffeeReelEpisode | null>(null)
+
+  useEffect(() => {
+    if (!selected) return
+
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setSelected(null)
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener("keydown", handleKeyDown)
+    }
+  }, [selected])
+
+  return (
+    <section
+      id="myth-lab"
+      aria-labelledby="myth-lab-heading"
+      className="scroll-mt-24 space-y-5"
+    >
+      {/* Section Header */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div className="space-y-1.5">
+          <div className="inline-flex items-center gap-2 font-telemetry text-xs font-bold tracking-wider text-[#C26D3A]">
+            <FlaskConical className="size-3.5" aria-hidden="true" />
+            <span>COFFEE MYTH LAB · {IG_HANDLE}</span>
+          </div>
+          <h2
+            id="myth-lab-heading"
+            className="font-editorial text-2xl font-extrabold text-[#1A110C] sm:text-3xl"
+          >
+            咖啡迷思實驗室
+          </h2>
+          <p className="max-w-2xl text-sm leading-relaxed text-[#5C4C40]">
+            用萃取科學拆解最常見的手沖迷思。點擊任一集卡片，快速閱讀迷思重點、情境化實戰結論與文獻出處。
+          </p>
+        </div>
+
+        <a
+          href={IG_PROFILE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-10 shrink-0 items-center gap-1.5 self-start rounded-lg border border-[#E2D7CC] bg-white px-3.5 text-xs font-bold text-[#1A110C] transition hover:border-[#C26D3A] hover:text-[#C26D3A] sm:self-end"
+        >
+          <span>追蹤 {IG_HANDLE}</span>
+          <ArrowUpRight className="size-3.5" aria-hidden="true" />
+        </a>
+      </div>
+
+      {/* 9:16 Vertical Cards — Horizontal Scroll Strip on Mobile, 4-Column Grid on Desktop */}
+      <div className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0">
+        {COFFEE_REELS.map((episode) => {
+          const isComingSoon = episode.status === "coming_soon"
+
+          return (
+            <button
+              key={episode.id}
+              type="button"
+              onClick={() => setSelected(episode)}
+              aria-label={`${episode.ep}：${episode.question}，點擊查看迷思拆解與實戰結論`}
+              className="group relative flex aspect-[9/16] w-[72vw] max-w-[260px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-2xl border border-white/12 bg-[#181411] p-5 text-left text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C26D3A]/85 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E89A52] lg:w-auto lg:max-w-none"
+            >
+              {/* Background: Local Poster Image OR Crisp Editorial Typographic Cover */}
+              {episode.posterSrc ? (
+                <>
+                  <Image
+                    src={episode.posterSrc}
+                    alt={episode.question}
+                    fill
+                    sizes="(max-width: 1024px) 260px, 25vw"
+                    className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-[#120D0A] via-[#181411]/70 to-[#181411]/40"
+                    aria-hidden="true"
+                  />
+                </>
+              ) : (
+                <div
+                  className="pointer-events-none absolute inset-0 overflow-hidden"
+                  aria-hidden="true"
+                >
+                  {/* Subtle Lab Grid Pattern */}
+                  <div
+                    className="absolute inset-0 opacity-[0.07]"
+                    style={{
+                      backgroundImage:
+                        "linear-gradient(to right, #E8DDD4 1px, transparent 1px), linear-gradient(to bottom, #E8DDD4 1px, transparent 1px)",
+                      backgroundSize: "24px 24px",
+                    }}
+                  />
+                  {/* Warm Radial Espresso Glow */}
+                  <div className="absolute -top-16 -right-16 size-52 rounded-full bg-[#C26D3A]/16 blur-2xl transition-opacity duration-300 group-hover:opacity-100" />
+                  {/* Architectural Cross-Section Hairlines */}
+                  <svg
+                    viewBox="0 0 240 420"
+                    fill="none"
+                    className="absolute inset-0 h-full w-full opacity-30 transition-opacity duration-300 group-hover:opacity-45"
+                  >
+                    <circle
+                      cx="196"
+                      cy="96"
+                      r="74"
+                      stroke="#C26D3A"
+                      strokeOpacity="0.45"
+                      strokeWidth="1"
+                    />
+                    <circle
+                      cx="196"
+                      cy="96"
+                      r="44"
+                      stroke="#E8DDD4"
+                      strokeOpacity="0.2"
+                      strokeWidth="1"
+                      strokeDasharray="3 4"
+                    />
+                    <line
+                      x1="0"
+                      y1="286"
+                      x2="240"
+                      y2="286"
+                      stroke="#E8DDD4"
+                      strokeOpacity="0.14"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="196"
+                      y1="14"
+                      x2="196"
+                      y2="178"
+                      stroke="#E8DDD4"
+                      strokeOpacity="0.12"
+                      strokeWidth="1"
+                    />
+                  </svg>
+                </div>
+              )}
+
+              {/* Top Row: Copper Episode Pill + Coming Soon / Play Badge */}
+              <div className="relative z-10 flex items-center justify-between gap-2">
+                <span className="inline-flex items-center rounded-full bg-[#C26D3A] px-2.5 py-0.5 font-telemetry text-[11px] font-bold tracking-wider text-white">
+                  {episode.ep}
+                </span>
+
+                {isComingSoon ? (
+                  <span className="rounded-full border border-white/15 bg-white/8 px-2.5 py-0.5 text-[11px] font-semibold text-[#D4C6B8] backdrop-blur-xs">
+                    即將上線
+                  </span>
+                ) : (
+                  <span className="inline-flex size-7 items-center justify-center rounded-full border border-[#C26D3A]/50 bg-[#C26D3A]/20 text-[#E89A52]">
+                    <Play className="size-3.5 fill-current" aria-hidden="true" />
+                  </span>
+                )}
+              </div>
+
+              {/* Center / Bottom Editorial Typography */}
+              <div className="relative z-10 mt-auto space-y-3.5">
+                <div className="space-y-2">
+                  <p className="font-telemetry text-[10px] font-semibold tracking-widest text-[#C26D3A] uppercase">
+                    EXTRACTION MYTH
+                  </p>
+                  <h3 className="font-editorial text-[19px] leading-[1.32] font-extrabold text-white transition-colors group-hover:text-[#F3C59B]">
+                    {episode.question}
+                  </h3>
+                </div>
+
+                {/* 1-Line Takeaway Preview */}
+                <p className="truncate text-xs text-[#CFC2B4]">
+                  {episode.takeaway}
+                </p>
+
+                {/* Card Footer Prompt */}
+                <div className="flex items-center justify-between border-t border-white/12 pt-3 text-xs">
+                  <span className="font-telemetry text-[11px] text-[#A89888]">
+                    {episode.references && episode.references.length > 0
+                      ? `附 ${episode.references.length} 篇文獻`
+                      : IG_HANDLE}
+                  </span>
+                  <span className="inline-flex items-center gap-1 font-bold text-[#E89A52]">
+                    <span>看結論</span>
+                    <ArrowRight
+                      className="size-3.5 transition-transform group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </div>
+              </div>
+            </button>
+          )
+        })}
+      </div>
+
+      {/* Accessible Lightweight Detail Modal */}
+      {selected ? (
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-[#0A0604]/80 p-0 backdrop-blur-xs sm:items-center sm:p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="myth-lab-modal-title"
+          onClick={() => setSelected(null)}
+        >
+          <div
+            className="relative flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl border border-white/15 bg-white shadow-2xl sm:rounded-2xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+            {/* Optional Inline Video Player (only if videoSrc is provided) */}
+            {selected.videoSrc ? (
+              <div className="relative bg-black">
+                <video
+                  controls
+                  playsInline
+                  poster={selected.posterSrc}
+                  className="max-h-[42vh] w-full object-contain"
+                >
+                  <source src={selected.videoSrc} />
+                </video>
+                <button
+                  type="button"
+                  onClick={() => setSelected(null)}
+                  aria-label="關閉視窗"
+                  className="absolute top-3 right-3 inline-flex size-9 items-center justify-center rounded-full border border-white/20 bg-[#181411]/85 text-white transition hover:bg-[#C26D3A]"
+                >
+                  <X className="size-4" aria-hidden="true" />
+                </button>
+              </div>
+            ) : null}
+
+            {/* Dark Espresso Editorial Header */}
+            <div className="relative overflow-hidden bg-[#181411] px-5 py-5 text-white sm:px-6">
+              <div
+                className="pointer-events-none absolute inset-0 opacity-[0.06]"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(to right, #E8DDD4 1px, transparent 1px), linear-gradient(to bottom, #E8DDD4 1px, transparent 1px)",
+                  backgroundSize: "20px 20px",
+                }}
+                aria-hidden="true"
+              />
+
+              <div className="relative flex items-start justify-between gap-3">
+                <div className="space-y-2.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center rounded-full bg-[#C26D3A] px-2.5 py-0.5 font-telemetry text-[11px] font-bold tracking-wider text-white">
+                      {selected.ep}
+                    </span>
+                    {selected.status === "coming_soon" ? (
+                      <span className="rounded-full border border-white/18 bg-white/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#D4C6B8]">
+                        即將上線
+                      </span>
+                    ) : (
+                      <span className="rounded-full border border-[#34D399]/35 bg-[#34D399]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#34D399]">
+                        已於 IG 上線
+                      </span>
+                    )}
+                    <span className="font-telemetry text-[11px] text-[#B8A696]">
+                      {IG_HANDLE}
+                    </span>
+                  </div>
+
+                  <h3
+                    id="myth-lab-modal-title"
+                    className="font-editorial text-xl leading-snug font-extrabold text-white sm:text-2xl"
+                  >
+                    {selected.question}
+                  </h3>
+                </div>
+
+                {!selected.videoSrc ? (
+                  <button
+                    type="button"
+                    onClick={() => setSelected(null)}
+                    aria-label="關閉視窗"
+                    className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/8 text-[#E2D7CC] transition hover:border-[#C26D3A] hover:bg-[#C26D3A] hover:text-white"
+                  >
+                    <X className="size-4" aria-hidden="true" />
+                  </button>
+                ) : null}
+              </div>
+            </div>
+
+            {/* Structured Myth + Takeaway + References Body */}
+            <div className="space-y-4 overflow-y-auto px-5 py-5 sm:px-6">
+              {/* Block 1: Common Misconception */}
+              <div className="rounded-xl border border-[#E2D7CC] bg-[#FAF7F2] p-4">
+                <div className="flex items-center gap-1.5 text-xs font-bold tracking-wide text-[#5C4C40]">
+                  <HelpCircle
+                    className="size-4 text-[#C26D3A]"
+                    aria-hidden="true"
+                  />
+                  <span>常見迷思</span>
+                </div>
+                <p className="mt-2 text-sm leading-relaxed text-[#2C1810]">
+                  {selected.myth}
+                </p>
+              </div>
+
+              {/* Block 2: Actionable Scientific Takeaway */}
+              <div className="rounded-xl border border-[#C26D3A]/30 bg-[#FDF8F3] p-4">
+                <div className="flex items-center gap-1.5 text-xs font-bold tracking-wide text-[#A85416]">
+                  <CheckCircle2
+                    className="size-4 text-[#157359]"
+                    aria-hidden="true"
+                  />
+                  <span>實戰結論</span>
+                </div>
+                <p className="mt-2 text-sm leading-relaxed font-medium text-[#1A110C]">
+                  {selected.takeaway}
+                </p>
+              </div>
+
+              {/* Optional Compact References Footnote */}
+              {selected.references && selected.references.length > 0 ? (
+                <div className="rounded-xl border border-[#E8DDD4] bg-white px-4 py-3">
+                  <div className="flex items-center gap-1.5 font-telemetry text-[11px] font-bold tracking-wide text-[#5C4C40]">
+                    <BookMarked className="size-3.5" aria-hidden="true" />
+                    <span>參考文獻</span>
+                  </div>
+                  <ul className="mt-1.5 space-y-1 text-xs leading-relaxed text-[#5C4C40]">
+                    {selected.references.map((citation) => (
+                      <li key={citation} className="font-telemetry break-words">
+                        • {citation}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+
+              {/* Action Buttons */}
+              <div className="flex flex-col gap-2.5 pt-1">
+                <a
+                  href={
+                    selected.status === "published"
+                      ? selected.igUrl
+                      : IG_PROFILE_URL
+                  }
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#C26D3A] px-4 text-sm font-bold text-white transition hover:bg-[#A85416]"
+                >
+                  <span>
+                    {selected.status === "published"
+                      ? `前往 Instagram 觀看完整短片 (${IG_HANDLE})`
+                      : `追蹤 ${IG_HANDLE} 搶先看首播`}
+                  </span>
+                  <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
+                </a>
+
+                <Link
+                  href={selected.relatedHref}
+                  onClick={() => setSelected(null)}
+                  className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[#E2D7CC] bg-white px-4 text-sm font-bold text-[#1A110C] transition hover:border-[#1A110C] hover:bg-[#F7F3EE]"
+                >
+                  <span>{selected.relatedLabel}</span>
+                  <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </section>
+  )
+}
