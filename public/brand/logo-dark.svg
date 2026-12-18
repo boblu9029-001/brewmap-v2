@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="BrewMap">
+  <polygon points="7.3,13.5 11.3,13.5 28.9,44 16.5,44 16.5,40.5 22.89,40.5" fill="#FAF7F2"/>
+  <polygon points="56.7,13.5 52.7,13.5 35.1,44 47.5,44 47.5,40.5 41.11,40.5" fill="#FAF7F2"/>
+  <path d="M 20.0 30.6 C 26.5 26.2, 34.5 34.2, 44.8 29.0" stroke="#FAF7F2" stroke-width="3.1" stroke-linecap="butt"/>
+  <rect x="29.8" y="6.0" width="4.4" height="16.5" fill="#C26D3A"/>
+  <path d="M 32 46.8 L 35.57 52.10 A 4.3 4.3 0 1 1 28.43 52.10 Z" fill="#C26D3A"/>
+</svg>

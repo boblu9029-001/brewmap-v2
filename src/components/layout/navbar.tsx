@@ -1,12 +1,12 @@
 "use client"
 
+import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
 import {
   Award,
   CheckCircle2,
-  Coffee,
   Crown,
   LogOut,
   Menu,
@@ -91,8 +91,16 @@ export function Navbar() {
           href="/"
           className="inline-flex min-h-11 items-center gap-2.5 rounded-lg pr-1"
         >
-          <span className="relative flex size-9 items-center justify-center rounded-lg border border-[#E89A52]/40 bg-[#1F140E] text-[#E89A52]">
-            <Coffee className="size-4" aria-hidden="true" />
+          <span className="relative flex size-9 shrink-0 items-center justify-center rounded-lg border border-[#C26D3A]/40 bg-[#181411]">
+            <Image
+              src="/brand/logo-dark.svg"
+              alt=""
+              width={28}
+              height={28}
+              loading="eager"
+              className="size-7"
+              aria-hidden="true"
+            />
           </span>
           <div className="leading-tight">
             <div className="flex items-center gap-1.5">

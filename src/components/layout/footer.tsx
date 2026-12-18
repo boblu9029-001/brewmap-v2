@@ -1,5 +1,5 @@
+import Image from "next/image"
 import Link from "next/link"
-import { Coffee } from "lucide-react"
 
 export function Footer() {
   return (
@@ -7,8 +7,15 @@ export function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <div className="space-y-1.5">
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex size-7 items-center justify-center rounded-md border border-[#E89A52]/40 bg-[#1F140E] text-[#E89A52]">
-              <Coffee className="size-3.5" aria-hidden="true" />
+            <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-md border border-[#C26D3A]/40 bg-[#181411]">
+              <Image
+                src="/brand/logo-dark.svg"
+                alt=""
+                width={24}
+                height={24}
+                className="size-6"
+                aria-hidden="true"
+              />
             </span>
             <span className="font-editorial text-sm font-extrabold tracking-tight text-white">
               BrewMap · 零號咖啡萃取實驗室 Lab #0
