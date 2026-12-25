@@ -102,7 +102,7 @@ export function CoffeeMythLab() {
                     className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   />
                   <div
-                    className="absolute inset-0 bg-gradient-to-t from-[#120D0A] via-[#181411]/70 to-[#181411]/40"
+                    className="absolute inset-0 bg-gradient-to-t from-[#120D0A] from-25% via-[#181411]/72 via-55% to-[#181411]/15"
                     aria-hidden="true"
                   />
                 </>
@@ -173,12 +173,12 @@ export function CoffeeMythLab() {
                   {episode.ep}
                 </span>
 
-                {isComingSoon ? (
+                {isComingSoon && !episode.videoSrc ? (
                   <span className="rounded-full border border-white/15 bg-white/8 px-2.5 py-0.5 text-[11px] font-semibold text-[#D4C6B8] backdrop-blur-xs">
                     即將上線
                   </span>
                 ) : (
-                  <span className="inline-flex size-7 items-center justify-center rounded-full border border-[#C26D3A]/50 bg-[#C26D3A]/20 text-[#E89A52]">
+                  <span className="inline-flex size-8 items-center justify-center rounded-full border border-[#C26D3A]/80 bg-[#181411]/85 text-[#E89A52] shadow-sm backdrop-blur-xs">
                     <Play className="size-3.5 fill-current" aria-hidden="true" />
                   </span>
                 )}
@@ -208,7 +208,7 @@ export function CoffeeMythLab() {
                       : IG_HANDLE}
                   </span>
                   <span className="inline-flex items-center gap-1 font-bold text-[#E89A52]">
-                    <span>看結論</span>
+                    <span>{episode.videoSrc ? "播放短片" : "看結論"}</span>
                     <ArrowRight
                       className="size-3.5 transition-transform group-hover:translate-x-0.5"
                       aria-hidden="true"
@@ -231,33 +231,11 @@ export function CoffeeMythLab() {
           onClick={() => setSelected(null)}
         >
           <div
-            className="relative flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl border border-white/15 bg-white shadow-2xl sm:rounded-2xl"
+            className="relative flex max-h-[92dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl border border-white/15 bg-white shadow-2xl sm:max-h-[90vh] sm:rounded-2xl"
             onClick={(event) => event.stopPropagation()}
           >
-            {/* Optional Inline Video Player (only if videoSrc is provided) */}
-            {selected.videoSrc ? (
-              <div className="relative bg-black">
-                <video
-                  controls
-                  playsInline
-                  poster={selected.posterSrc}
-                  className="max-h-[42vh] w-full object-contain"
-                >
-                  <source src={selected.videoSrc} />
-                </video>
-                <button
-                  type="button"
-                  onClick={() => setSelected(null)}
-                  aria-label="關閉視窗"
-                  className="absolute top-3 right-3 inline-flex size-9 items-center justify-center rounded-full border border-white/20 bg-[#181411]/85 text-white transition hover:bg-[#C26D3A]"
-                >
-                  <X className="size-4" aria-hidden="true" />
-                </button>
-              </div>
-            ) : null}
-
-            {/* Dark Espresso Editorial Header */}
-            <div className="relative overflow-hidden bg-[#181411] px-5 py-5 text-white sm:px-6">
+            {/* Dark Espresso Editorial Header (Always Accessible Close Button) */}
+            <div className="relative shrink-0 overflow-hidden bg-[#181411] px-5 py-4 text-white sm:px-6 sm:py-5">
               <div
                 className="pointer-events-none absolute inset-0 opacity-[0.06]"
                 style={{
@@ -269,7 +247,7 @@ export function CoffeeMythLab() {
               />
 
               <div className="relative flex items-start justify-between gap-3">
-                <div className="space-y-2.5">
+                <div className="space-y-2">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="inline-flex items-center rounded-full bg-[#C26D3A] px-2.5 py-0.5 font-telemetry text-[11px] font-bold tracking-wider text-white">
                       {selected.ep}
@@ -290,100 +268,129 @@ export function CoffeeMythLab() {
 
                   <h3
                     id="myth-lab-modal-title"
-                    className="font-editorial text-xl leading-snug font-extrabold text-white sm:text-2xl"
+                    className="font-editorial text-lg leading-snug font-extrabold text-white sm:text-2xl"
                   >
                     {selected.question}
                   </h3>
                 </div>
 
-                {!selected.videoSrc ? (
-                  <button
-                    type="button"
-                    onClick={() => setSelected(null)}
-                    aria-label="關閉視窗"
-                    className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/8 text-[#E2D7CC] transition hover:border-[#C26D3A] hover:bg-[#C26D3A] hover:text-white"
-                  >
-                    <X className="size-4" aria-hidden="true" />
-                  </button>
-                ) : null}
+                <button
+                  type="button"
+                  onClick={() => setSelected(null)}
+                  aria-label="關閉視窗"
+                  className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/8 text-[#E2D7CC] transition hover:border-[#C26D3A] hover:bg-[#C26D3A] hover:text-white"
+                >
+                  <X className="size-4" aria-hidden="true" />
+                </button>
               </div>
             </div>
 
-            {/* Structured Myth + Takeaway + References Body */}
-            <div className="space-y-4 overflow-y-auto px-5 py-5 sm:px-6">
-              {/* Block 1: Common Misconception */}
-              <div className="rounded-xl border border-[#E2D7CC] bg-[#FAF7F2] p-4">
-                <div className="flex items-center gap-1.5 text-xs font-bold tracking-wide text-[#5C4C40]">
-                  <HelpCircle
-                    className="size-4 text-[#C26D3A]"
-                    aria-hidden="true"
-                  />
-                  <span>常見迷思</span>
-                </div>
-                <p className="mt-2 text-sm leading-relaxed text-[#2C1810]">
-                  {selected.myth}
-                </p>
-              </div>
-
-              {/* Block 2: Actionable Scientific Takeaway */}
-              <div className="rounded-xl border border-[#C26D3A]/30 bg-[#FDF8F3] p-4">
-                <div className="flex items-center gap-1.5 text-xs font-bold tracking-wide text-[#A85416]">
-                  <CheckCircle2
-                    className="size-4 text-[#157359]"
-                    aria-hidden="true"
-                  />
-                  <span>實戰結論</span>
-                </div>
-                <p className="mt-2 text-sm leading-relaxed font-medium text-[#1A110C]">
-                  {selected.takeaway}
-                </p>
-              </div>
-
-              {/* Optional Compact References Footnote */}
-              {selected.references && selected.references.length > 0 ? (
-                <div className="rounded-xl border border-[#E8DDD4] bg-white px-4 py-3">
-                  <div className="flex items-center gap-1.5 font-telemetry text-[11px] font-bold tracking-wide text-[#5C4C40]">
-                    <BookMarked className="size-3.5" aria-hidden="true" />
-                    <span>參考文獻</span>
+            {/* Scrollable Modal Body: Native 9:16 Video Player + Myth / Takeaway / References / CTAs */}
+            <div className="overflow-y-auto overscroll-contain">
+              {/* Native 9:16 HTML5 Video Player (iOS Safari & IG In-App Browser Safe) */}
+              {selected.videoSrc ? (
+                <div className="border-b border-[#E2D7CC] bg-[#0F0B09] px-4 py-4 sm:px-6 sm:py-5">
+                  <div className="mx-auto aspect-[9/16] max-h-[70vh] w-full max-w-[calc(70vh*9/16)] overflow-hidden rounded-xl border border-white/12 bg-black shadow-lg">
+                    <video
+                      key={selected.id}
+                      src={selected.videoSrc}
+                      controls
+                      playsInline
+                      preload="metadata"
+                      poster={selected.posterSrc}
+                      className="h-full w-full object-contain"
+                    >
+                      您的瀏覽器不支援內嵌影片播放，請前往 Instagram 觀看。
+                    </video>
                   </div>
-                  <ul className="mt-1.5 space-y-1 text-xs leading-relaxed text-[#5C4C40]">
-                    {selected.references.map((citation) => (
-                      <li key={citation} className="font-telemetry break-words">
-                        • {citation}
-                      </li>
-                    ))}
-                  </ul>
                 </div>
               ) : null}
 
-              {/* Action Buttons */}
-              <div className="flex flex-col gap-2.5 pt-1">
-                <a
-                  href={
-                    selected.status === "published"
-                      ? selected.igUrl
-                      : IG_PROFILE_URL
-                  }
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#C26D3A] px-4 text-sm font-bold text-white transition hover:bg-[#A85416]"
-                >
-                  <span>
-                    {selected.status === "published"
-                      ? `前往 Instagram 觀看完整短片 (${IG_HANDLE})`
-                      : `追蹤 ${IG_HANDLE} 搶先看首播`}
-                  </span>
-                  <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
-                </a>
+              {/* Structured Myth + Takeaway + References Body */}
+              <div className="space-y-4 px-5 py-5 sm:px-6">
+                {/* Block 1: Common Misconception */}
+                <div className="rounded-xl border border-[#E2D7CC] bg-[#FAF7F2] p-4">
+                  <div className="flex items-center gap-1.5 text-xs font-bold tracking-wide text-[#5C4C40]">
+                    <HelpCircle
+                      className="size-4 text-[#C26D3A]"
+                      aria-hidden="true"
+                    />
+                    <span>常見迷思</span>
+                  </div>
+                  <p className="mt-2 text-sm leading-relaxed text-[#2C1810]">
+                    {selected.myth}
+                  </p>
+                </div>
 
-                <Link
-                  href={selected.relatedHref}
-                  onClick={() => setSelected(null)}
-                  className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[#E2D7CC] bg-white px-4 text-sm font-bold text-[#1A110C] transition hover:border-[#1A110C] hover:bg-[#F7F3EE]"
-                >
-                  <span>{selected.relatedLabel}</span>
-                  <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
-                </Link>
+                {/* Block 2: Actionable Scientific Takeaway */}
+                <div className="rounded-xl border border-[#C26D3A]/30 bg-[#FDF8F3] p-4">
+                  <div className="flex items-center gap-1.5 text-xs font-bold tracking-wide text-[#A85416]">
+                    <CheckCircle2
+                      className="size-4 text-[#157359]"
+                      aria-hidden="true"
+                    />
+                    <span>實戰結論</span>
+                  </div>
+                  <p className="mt-2 text-sm leading-relaxed font-medium text-[#1A110C]">
+                    {selected.takeaway}
+                  </p>
+                </div>
+
+                {/* Optional Compact References Footnote */}
+                {selected.references && selected.references.length > 0 ? (
+                  <div className="rounded-xl border border-[#E8DDD4] bg-white px-4 py-3">
+                    <div className="flex items-center gap-1.5 font-telemetry text-[11px] font-bold tracking-wide text-[#5C4C40]">
+                      <BookMarked className="size-3.5" aria-hidden="true" />
+                      <span>參考文獻</span>
+                    </div>
+                    <ul className="mt-1.5 space-y-1 text-xs leading-relaxed text-[#5C4C40]">
+                      {selected.references.map((citation) => (
+                        <li
+                          key={citation}
+                          className="font-telemetry break-words"
+                        >
+                          • {citation}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+
+                {/* Action Buttons */}
+                <div className="flex flex-col gap-2.5 pt-1">
+                  <a
+                    href={
+                      selected.status === "published"
+                        ? selected.igUrl
+                        : IG_PROFILE_URL
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#C26D3A] px-4 text-sm font-bold text-white transition hover:bg-[#A85416]"
+                  >
+                    <span>
+                      {selected.status === "published"
+                        ? `前往 Instagram 觀看 (${IG_HANDLE})`
+                        : `追蹤 ${IG_HANDLE} 搶先看首播`}
+                    </span>
+                    <ArrowUpRight
+                      className="size-4 shrink-0"
+                      aria-hidden="true"
+                    />
+                  </a>
+
+                  <Link
+                    href={selected.relatedHref}
+                    onClick={() => setSelected(null)}
+                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[#E2D7CC] bg-white px-4 text-sm font-bold text-[#1A110C] transition hover:border-[#1A110C] hover:bg-[#F7F3EE]"
+                  >
+                    <span>{selected.relatedLabel}</span>
+                    <ArrowRight
+                      className="size-4 shrink-0"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

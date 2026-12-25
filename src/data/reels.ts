@@ -31,12 +31,14 @@ export const COFFEE_REELS: CoffeeReelEpisode[] = [
   {
     id: "ep01-bloom-degassing",
     ep: "EP01",
-    status: "coming_soon",
+    status: "published",
     question: "悶蒸到底在做什麼？排氣越久越好嗎？",
     myth: "許多人以為悶蒸越久、排氣越徹底，後續萃取就一定越均勻越甜。",
     takeaway:
       "悶蒸核心是讓粉層均勻浸濕並釋放初期氣體；過度拉長時間反而容易降溫與前段失衡，一般新鮮豆控制在穩定浸濕即可。",
     igUrl: IG_PROFILE_URL,
+    posterSrc: "/reels/ep01.jpg",
+    videoSrc: "/reels/ep01.mp4",
     relatedHref: "/beginner",
     relatedLabel: "查看悶蒸起始配方",
   },
