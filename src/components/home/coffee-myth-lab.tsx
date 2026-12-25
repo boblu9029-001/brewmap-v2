@@ -58,7 +58,7 @@ export function CoffeeMythLab() {
           </div>
           <h2
             id="myth-lab-heading"
-            className="font-editorial text-2xl font-extrabold text-[#1A110C] sm:text-3xl"
+            className='font-["Noto_Sans_TC","PingFang_TC",sans-serif] text-2xl font-extrabold tracking-tight text-[#181411] sm:text-3xl'
           >
             咖啡迷思實驗室
           </h2>
@@ -92,25 +92,25 @@ export function CoffeeMythLab() {
               aria-label={`${episode.ep}：${episode.question}，點擊查看迷思拆解與實戰結論`}
               className="group flex w-[280px] shrink-0 snap-start self-stretch flex-col overflow-hidden rounded-2xl border border-[#C26D3A]/25 bg-[#181411] text-left text-[#FAF7F2] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C26D3A]/85 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E89A52] sm:w-[300px] lg:h-full lg:w-full lg:min-w-0"
             >
-              {/* TOP ZONE — Clean Poster Area (Full Natural Brightness, Zero Dark Gradient Scrim) */}
+              {/* TOP ZONE — Clean Warm-Oat Poster Area (bg-[#FAF7F2] + mix-blend-multiply, Zero Dark Gradient Scrim) */}
               {episode.posterSrc ? (
-                <div className="relative aspect-[4/5] w-full shrink-0 overflow-hidden bg-white">
+                <div className="isolate relative aspect-[4/5] w-full shrink-0 overflow-hidden bg-[#FAF7F2]">
                   <Image
                     src={episode.posterSrc}
                     alt={episode.question}
                     fill
                     sizes="(max-width: 640px) 280px, (max-width: 1024px) 300px, 25vw"
-                    className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                    className="object-cover object-top mix-blend-multiply transition-transform duration-500 group-hover:scale-[1.03]"
                   />
 
                   {/* Top-Left: Copper Episode Pill */}
-                  <span className="absolute top-3 left-3 z-10 inline-flex items-center rounded-full bg-[#C26D3A] px-2.5 py-0.5 font-telemetry text-[11px] font-bold tracking-wider text-white shadow-sm">
+                  <span className="absolute top-3 left-3 z-10 inline-flex items-center rounded-full bg-[#C26D3A] px-2.5 py-0.5 font-telemetry text-[11px] font-bold tracking-wider text-[#FAF7F2] shadow-sm">
                     {episode.ep}
                   </span>
 
                   {/* Top-Right: Separated Play Button */}
-                  <span className="absolute top-3 right-3 z-10 inline-flex size-8 items-center justify-center rounded-full bg-[#181411]/90 text-[#E89A52] shadow-sm ring-1 ring-[#C26D3A]/70 transition-transform duration-200 group-hover:scale-105">
-                    <Play className="size-3.5 fill-current" aria-hidden="true" />
+                  <span className="absolute top-3 right-3 z-10 inline-flex size-8 items-center justify-center rounded-full bg-[#181411]/90 text-[#FAF7F2] shadow-sm ring-1 ring-[#C26D3A]/80 transition-transform duration-200 group-hover:scale-105">
+                    <Play className="size-3.5 fill-current text-[#C26D3A]" aria-hidden="true" />
                   </span>
                 </div>
               ) : (
@@ -215,7 +215,7 @@ export function CoffeeMythLab() {
                   EXTRACTION MYTH
                 </p>
 
-                <h3 className="font-editorial line-clamp-2 text-[15px] leading-snug font-semibold whitespace-normal break-words text-[#FAF7F2] transition-colors group-hover:text-[#F3C59B]">
+                <h3 className='font-["Noto_Sans_TC","PingFang_TC",sans-serif] line-clamp-2 text-[15px] leading-snug font-semibold whitespace-normal break-words text-[#FAF7F2] transition-colors group-hover:text-[#F3C59B]'>
                   {episode.question}
                 </h3>
 
@@ -288,7 +288,7 @@ export function CoffeeMythLab() {
 
                   <h3
                     id="myth-lab-modal-title"
-                    className="font-editorial text-lg leading-snug font-extrabold text-white sm:text-2xl"
+                    className='font-["Noto_Sans_TC","PingFang_TC",sans-serif] text-lg leading-snug font-extrabold text-[#FAF7F2] sm:text-2xl'
                   >
                     {selected.question}
                   </h3>
@@ -307,10 +307,10 @@ export function CoffeeMythLab() {
 
             {/* Scrollable Modal Body: Native 9:16 Video Player + Myth / Takeaway / References / CTAs */}
             <div className="overflow-y-auto overscroll-contain">
-              {/* Native 9:16 HTML5 Video Player (iOS Safari & IG In-App Browser Safe) */}
+              {/* Native 9:16 HTML5 Video Player (Warm-Oat #FAF7F2 + mix-blend-multiply, iOS/IG Safe) */}
               {selected.videoSrc ? (
-                <div className="border-b border-[#E2D7CC] bg-[#0F0B09] px-4 py-4 sm:px-6 sm:py-5">
-                  <div className="mx-auto aspect-[9/16] max-h-[70vh] w-full max-w-[calc(70vh*9/16)] overflow-hidden rounded-xl border border-white/12 bg-black shadow-lg">
+                <div className="border-b border-[#E8DDD4] bg-[#FAF7F2] px-4 py-4 sm:px-6 sm:py-5">
+                  <div className="isolate mx-auto aspect-[9/16] max-h-[70vh] w-full max-w-[calc(70vh*9/16)] overflow-hidden rounded-xl border border-[#E8DDD4] bg-[#FAF7F2] shadow-sm">
                     <video
                       key={selected.id}
                       src={selected.videoSrc}
@@ -318,7 +318,7 @@ export function CoffeeMythLab() {
                       playsInline
                       preload="metadata"
                       poster={selected.posterSrc}
-                      className="h-full w-full object-contain"
+                      className="h-full w-full object-contain mix-blend-multiply"
                     >
                       您的瀏覽器不支援內嵌影片播放，請前往 Instagram 觀看。
                     </video>
