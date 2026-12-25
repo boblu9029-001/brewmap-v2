@@ -67,15 +67,24 @@ export function CoffeeMythLab() {
           </p>
         </div>
 
-        <a
-          href={IG_PROFILE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex min-h-10 shrink-0 items-center gap-1.5 self-start rounded-lg border border-[#E2D7CC] bg-white px-3.5 text-xs font-bold text-[#1A110C] transition hover:border-[#C26D3A] hover:text-[#C26D3A] sm:self-end"
-        >
-          <span>追蹤 {IG_HANDLE}</span>
-          <ArrowUpRight className="size-3.5" aria-hidden="true" />
-        </a>
+        <div className="flex flex-wrap items-center gap-2 self-start sm:self-end">
+          <Link
+            href="/myths"
+            className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg border border-[#E2D7CC] bg-white px-3.5 text-xs font-bold text-[#181411] transition hover:border-[#C26D3A] hover:text-[#C26D3A]"
+          >
+            <span>瀏覽全部解析</span>
+            <ArrowRight className="size-3.5" aria-hidden="true" />
+          </Link>
+          <a
+            href={IG_PROFILE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg border border-[#E2D7CC] bg-white px-3.5 text-xs font-bold text-[#181411] transition hover:border-[#C26D3A] hover:text-[#C26D3A]"
+          >
+            <span>追蹤 {IG_HANDLE}</span>
+            <ArrowUpRight className="size-3.5" aria-hidden="true" />
+          </a>
+        </div>
       </div>
 
       {/* Two-Zone Editorial Reel Cards — Horizontal Scroll Strip on Mobile, 4-Column Equal-Height Grid on Desktop */}
@@ -409,6 +418,14 @@ export function CoffeeMythLab() {
                       className="size-4 shrink-0"
                       aria-hidden="true"
                     />
+                  </Link>
+
+                  <Link
+                    href={`/myths/${selected.id}`}
+                    onClick={() => setSelected(null)}
+                    className="inline-flex min-h-9 w-full items-center justify-center gap-1 text-xs font-semibold text-[#5C4C40] transition hover:text-[#C26D3A]"
+                  >
+                    <span>閱讀完整文字解析 →</span>
                   </Link>
                 </div>
               </div>

@@ -1,5 +1,13 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowUpRight, Bluetooth, FlaskConical, Trophy } from "lucide-react"
+
+export const metadata: Metadata = {
+  title: "實驗室進階區 — 沖煮排行榜與藍牙電子秤流速儀",
+  description:
+    "BrewMap 進階手沖實驗模組：查看自願公開制本週沖煮排行榜，或連接藍牙電子秤即時追蹤手沖重量與注水流速曲線。",
+  alternates: { canonical: "/lab" },
+}
 
 export default function LabPage() {
   return (

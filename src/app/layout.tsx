@@ -14,8 +14,14 @@ const SITE_DESCRIPTION =
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://brewmaplab.com"),
-  title: SITE_TITLE,
+  title: {
+    default: SITE_TITLE,
+    template: "%s | BrewMap",
+  },
   description: SITE_DESCRIPTION,
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
