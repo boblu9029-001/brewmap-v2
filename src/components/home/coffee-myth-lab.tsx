@@ -78,10 +78,11 @@ export function CoffeeMythLab() {
         </a>
       </div>
 
-      {/* 9:16 Vertical Cards — Horizontal Scroll Strip on Mobile, 4-Column Grid on Desktop */}
-      <div className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0">
+      {/* Two-Zone Editorial Reel Cards — Horizontal Scroll Strip on Mobile, 4-Column Equal-Height Grid on Desktop */}
+      <div className="-mx-4 flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0">
         {COFFEE_REELS.map((episode) => {
           const isComingSoon = episode.status === "coming_soon"
+          const isPlayable = !isComingSoon || Boolean(episode.videoSrc)
 
           return (
             <button
@@ -89,131 +90,150 @@ export function CoffeeMythLab() {
               type="button"
               onClick={() => setSelected(episode)}
               aria-label={`${episode.ep}：${episode.question}，點擊查看迷思拆解與實戰結論`}
-              className="group relative flex aspect-[9/16] w-[72vw] max-w-[260px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-2xl border border-white/12 bg-[#181411] p-5 text-left text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C26D3A]/85 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E89A52] lg:w-auto lg:max-w-none"
+              className="group flex w-[280px] shrink-0 snap-start self-stretch flex-col overflow-hidden rounded-2xl border border-[#C26D3A]/25 bg-[#181411] text-left text-[#FAF7F2] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C26D3A]/85 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E89A52] sm:w-[300px] lg:h-full lg:w-full lg:min-w-0"
             >
-              {/* Background: Local Poster Image OR Crisp Editorial Typographic Cover */}
+              {/* TOP ZONE — Clean Poster Area (Full Natural Brightness, Zero Dark Gradient Scrim) */}
               {episode.posterSrc ? (
-                <>
+                <div className="relative aspect-[4/5] w-full shrink-0 overflow-hidden bg-white">
                   <Image
                     src={episode.posterSrc}
                     alt={episode.question}
                     fill
-                    sizes="(max-width: 1024px) 260px, 25vw"
-                    className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                    sizes="(max-width: 640px) 280px, (max-width: 1024px) 300px, 25vw"
+                    className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                   />
-                  <div
-                    className="absolute inset-0 bg-gradient-to-t from-[#120D0A] from-25% via-[#181411]/72 via-55% to-[#181411]/15"
-                    aria-hidden="true"
-                  />
-                </>
+
+                  {/* Top-Left: Copper Episode Pill */}
+                  <span className="absolute top-3 left-3 z-10 inline-flex items-center rounded-full bg-[#C26D3A] px-2.5 py-0.5 font-telemetry text-[11px] font-bold tracking-wider text-white shadow-sm">
+                    {episode.ep}
+                  </span>
+
+                  {/* Top-Right: Separated Play Button */}
+                  <span className="absolute top-3 right-3 z-10 inline-flex size-8 items-center justify-center rounded-full bg-[#181411]/90 text-[#E89A52] shadow-sm ring-1 ring-[#C26D3A]/70 transition-transform duration-200 group-hover:scale-105">
+                    <Play className="size-3.5 fill-current" aria-hidden="true" />
+                  </span>
+                </div>
               ) : (
-                <div
-                  className="pointer-events-none absolute inset-0 overflow-hidden"
-                  aria-hidden="true"
-                >
+                <div className="relative aspect-[4/5] w-full shrink-0 overflow-hidden border-b border-white/10 bg-[#181411]">
                   {/* Subtle Lab Grid Pattern */}
                   <div
-                    className="absolute inset-0 opacity-[0.07]"
+                    className="pointer-events-none absolute inset-0 opacity-[0.07]"
                     style={{
                       backgroundImage:
                         "linear-gradient(to right, #E8DDD4 1px, transparent 1px), linear-gradient(to bottom, #E8DDD4 1px, transparent 1px)",
                       backgroundSize: "24px 24px",
                     }}
+                    aria-hidden="true"
                   />
                   {/* Warm Radial Espresso Glow */}
-                  <div className="absolute -top-16 -right-16 size-52 rounded-full bg-[#C26D3A]/16 blur-2xl transition-opacity duration-300 group-hover:opacity-100" />
+                  <div
+                    className="pointer-events-none absolute -top-14 -right-14 size-48 rounded-full bg-[#C26D3A]/16 blur-2xl"
+                    aria-hidden="true"
+                  />
                   {/* Architectural Cross-Section Hairlines */}
                   <svg
-                    viewBox="0 0 240 420"
+                    viewBox="0 0 240 300"
                     fill="none"
-                    className="absolute inset-0 h-full w-full opacity-30 transition-opacity duration-300 group-hover:opacity-45"
+                    className="pointer-events-none absolute inset-0 h-full w-full opacity-35 transition-opacity duration-300 group-hover:opacity-50"
+                    aria-hidden="true"
                   >
                     <circle
-                      cx="196"
-                      cy="96"
-                      r="74"
+                      cx="188"
+                      cy="92"
+                      r="68"
                       stroke="#C26D3A"
                       strokeOpacity="0.45"
                       strokeWidth="1"
                     />
                     <circle
-                      cx="196"
-                      cy="96"
-                      r="44"
+                      cx="188"
+                      cy="92"
+                      r="40"
                       stroke="#E8DDD4"
-                      strokeOpacity="0.2"
+                      strokeOpacity="0.22"
                       strokeWidth="1"
                       strokeDasharray="3 4"
                     />
                     <line
                       x1="0"
-                      y1="286"
+                      y1="232"
                       x2="240"
-                      y2="286"
+                      y2="232"
                       stroke="#E8DDD4"
                       strokeOpacity="0.14"
                       strokeWidth="1"
                     />
                     <line
-                      x1="196"
-                      y1="14"
-                      x2="196"
-                      y2="178"
+                      x1="188"
+                      y1="16"
+                      x2="188"
+                      y2="168"
                       stroke="#E8DDD4"
                       strokeOpacity="0.12"
                       strokeWidth="1"
                     />
                   </svg>
+
+                  {/* Top-Left: Copper Episode Pill */}
+                  <span className="absolute top-3 left-3 z-10 inline-flex items-center rounded-full bg-[#C26D3A] px-2.5 py-0.5 font-telemetry text-[11px] font-bold tracking-wider text-white">
+                    {episode.ep}
+                  </span>
+
+                  {/* Top-Right: Subtle Coming Soon Badge */}
+                  <span className="absolute top-3 right-3 z-10 rounded-full border border-white/15 bg-white/8 px-2.5 py-0.5 text-[11px] font-semibold text-[#D4C6B8] backdrop-blur-xs">
+                    即將上線
+                  </span>
+
+                  {/* Editorial Typographic Centerpiece */}
+                  <div className="relative z-10 flex h-full flex-col justify-end p-5">
+                    <div className="space-y-2">
+                      <p className="font-telemetry text-4xl leading-none font-extrabold tracking-tight text-white/15 select-none">
+                        {episode.ep}
+                      </p>
+                      <div className="h-px w-10 bg-[#C26D3A]/70" />
+                      <p className="font-telemetry text-[11px] font-semibold tracking-[0.16em] text-[#FAF7F2]/65 uppercase">
+                        BREW SCIENCE REEL
+                      </p>
+                      {episode.references && episode.references.length > 0 ? (
+                        <p className="inline-flex items-center gap-1 font-telemetry text-[11px] text-[#E89A52]">
+                          <BookMarked className="size-3" aria-hidden="true" />
+                          <span>附 {episode.references.length} 篇研究文獻</span>
+                        </p>
+                      ) : (
+                        <p className="text-xs text-[#FAF7F2]/50">
+                          實驗圖解製作中 · 可先讀實戰結論
+                        </p>
+                      )}
+                    </div>
+                  </div>
                 </div>
               )}
 
-              {/* Top Row: Copper Episode Pill + Coming Soon / Play Badge */}
-              <div className="relative z-10 flex items-center justify-between gap-2">
-                <span className="inline-flex items-center rounded-full bg-[#C26D3A] px-2.5 py-0.5 font-telemetry text-[11px] font-bold tracking-wider text-white">
-                  {episode.ep}
-                </span>
+              {/* BOTTOM ZONE — Solid #181411 Text Footer (Zero Overflow) */}
+              <div className="flex min-w-0 flex-1 flex-col gap-2 bg-[#181411] p-4">
+                <p className="font-telemetry text-[11px] font-medium tracking-[0.14em] text-[#C26D3A] uppercase">
+                  EXTRACTION MYTH
+                </p>
 
-                {isComingSoon && !episode.videoSrc ? (
-                  <span className="rounded-full border border-white/15 bg-white/8 px-2.5 py-0.5 text-[11px] font-semibold text-[#D4C6B8] backdrop-blur-xs">
-                    即將上線
-                  </span>
-                ) : (
-                  <span className="inline-flex size-8 items-center justify-center rounded-full border border-[#C26D3A]/80 bg-[#181411]/85 text-[#E89A52] shadow-sm backdrop-blur-xs">
-                    <Play className="size-3.5 fill-current" aria-hidden="true" />
-                  </span>
-                )}
-              </div>
+                <h3 className="font-editorial line-clamp-2 text-[15px] leading-snug font-semibold whitespace-normal break-words text-[#FAF7F2] transition-colors group-hover:text-[#F3C59B]">
+                  {episode.question}
+                </h3>
 
-              {/* Center / Bottom Editorial Typography */}
-              <div className="relative z-10 mt-auto space-y-3.5">
-                <div className="space-y-2">
-                  <p className="font-telemetry text-[10px] font-semibold tracking-widest text-[#C26D3A] uppercase">
-                    EXTRACTION MYTH
-                  </p>
-                  <h3 className="font-editorial text-[19px] leading-[1.32] font-extrabold text-white transition-colors group-hover:text-[#F3C59B]">
-                    {episode.question}
-                  </h3>
-                </div>
-
-                {/* 1-Line Takeaway Preview */}
-                <p className="truncate text-xs text-[#CFC2B4]">
+                <p className="line-clamp-2 text-xs leading-relaxed whitespace-normal break-words text-[#FAF7F2]/70">
                   {episode.takeaway}
                 </p>
 
-                {/* Card Footer Prompt */}
-                <div className="flex items-center justify-between border-t border-white/12 pt-3 text-xs">
-                  <span className="font-telemetry text-[11px] text-[#A89888]">
-                    {episode.references && episode.references.length > 0
-                      ? `附 ${episode.references.length} 篇文獻`
-                      : IG_HANDLE}
+                <div className="mt-auto flex items-center justify-between gap-2 border-t border-white/10 pt-2 text-[11px] text-[#FAF7F2]/55">
+                  <span className="min-w-0 truncate font-telemetry">
+                    {IG_HANDLE}
                   </span>
-                  <span className="inline-flex items-center gap-1 font-bold text-[#E89A52]">
-                    <span>{episode.videoSrc ? "播放短片" : "看結論"}</span>
-                    <ArrowRight
-                      className="size-3.5 transition-transform group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </span>
+                  {isPlayable ? (
+                    <span className="shrink-0 font-semibold text-[#E89A52]">
+                      點擊觀看 →
+                    </span>
+                  ) : (
+                    <span className="shrink-0">即將上線</span>
+                  )}
                 </div>
               </div>
             </button>
